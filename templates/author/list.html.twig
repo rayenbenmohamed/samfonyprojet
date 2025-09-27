@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des auteurs{% endblock %}
+
+{% block body %}
+<h1>Liste des auteurs</h1>
+<table border="1">
+    <tr>
+        <th>Photo</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Nombre de livres</th>
+        <th>Détails</th>
+    </tr>
+    {% for author in authors %}
+    <tr>
+        <td><img src="{{ author.picture }}" alt="{{ author.username }}" width="80"></td>
+        <td>{{ author.username }}</td>
+        <td>{{ author.email }}</td>
+        <td>{{ author.nb_books }}</td>
+        <td><a href="{{ path('author_details', {id: author.id}) }}">Voir</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

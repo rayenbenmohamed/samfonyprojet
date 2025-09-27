@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'auteur{% endblock %}
+
+{% block body %}
+<h1>Détails de l'auteur</h1>
+{% if author %}
+    <img src="{{ author.picture }}" width="120">
+    <ul>
+        <li><strong>Nom :</strong> {{ author.username }}</li>
+        <li><strong>Email :</strong> {{ author.email }}</li>
+        <li><strong>Nombre de livres :</strong> {{ author.nb_books }}</li>
+    </ul>
+{% else %}
+    <p>Auteur introuvable.</p>
+{% endif %}
+{% endblock %}
